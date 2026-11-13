@@ -257,9 +257,7 @@ internal static class AlchemyStarsCardHelpers
         if (target.HasPower<PlatingPower>())
             await PowerCmd.Remove<PlatingPower>(target);
 
-        if (target.HasPower<HardToKillPower>())
-            await PowerCmd.Remove<HardToKillPower>(target);
-
+        // 难以杀死是伤害上限，不是一次性护盾。这里不移除，改由伤害结算无视它的上限。
         if (target.HasPower<AlchemyStarsAltarUnyieldingPower>())
             await PowerCmd.Remove<AlchemyStarsAltarUnyieldingPower>(target);
     }

@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 using MegaCrit.Sts2.Core.Entities.Players;
 
@@ -23,7 +24,9 @@ namespace AlchemyStars.Events;
 
 /// <summary>
 /// 白夜极光事件：隙间旅人。仅由「万门之钥」进入，不进通用事件池，选项为单人选择。
+/// 必须注册，公共 Id 才会与 events.json 对齐；IsAllowed 恒为 false，不会被随机抽到。
 /// </summary>
+[RegisterSharedEvent]
 public sealed class AlchemyStarsGapTraveler : ModEventTemplate
 {
     public override bool IsShared => false;

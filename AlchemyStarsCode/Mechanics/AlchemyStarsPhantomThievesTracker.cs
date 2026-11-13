@@ -17,6 +17,7 @@ public static class AlchemyStarsPhantomThievesTracker
     private const int AllOutAttackThreshold = 7;
 
     private static readonly Dictionary<Creature, int> HitsThisTurn = new();
+    private static bool _handlingStun;
 
     public static void ResetTurn() => HitsThisTurn.Clear();
 
@@ -61,20 +62,32 @@ public static class AlchemyStarsPhantomThievesTracker
         }
     }
 
+    /// <summary>
+    /// 敌人被眩晕时，所有玩家手牌里的心之怪盗团自动打出。
+    /// 由眩晕指令的补丁调用。原版没有眩晕钩子，卡牌自身收不到这次事件。
+    /// </summary>
     public static async Task AfterCreatureStunned(
         PlayerChoiceContext choiceContext,
         Creature target)
     {
-        if (target.IsDead || target.Side != CombatSide.Enemy || target.CombatState == null)
+        if (_handlingStun || target.IsDead || target.Side != CombatSide.Enemy || target.CombatState == null)
             return;
 
-        foreach (var player in target.CombatState.Players)
+        _handlingStun = true;
+        try
         {
-            await AlchemyStarsRare3.TryAutoPlay(
-                choiceContext,
-                player,
-                target,
-                requireInHand: true);
+            foreach (var player in target.CombatState.Players)
+            {
+                await AlchemyStarsRare3.TryAutoPlay(
+                    choiceContext,
+                    player,
+                    target,
+                    requireInHand: true);
+            }
+        }
+        finally
+        {
+            _handlingStun = false;
         }
     }
 }

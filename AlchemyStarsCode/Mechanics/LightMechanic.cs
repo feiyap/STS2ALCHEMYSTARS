@@ -1882,9 +1882,7 @@ public static class LightMechanic
         if (target.HasPower<PlatingPower>())
             await PowerCmd.Remove<PlatingPower>(target);
 
-        if (target.HasPower<HardToKillPower>())
-            await PowerCmd.Remove<HardToKillPower>(target);
-
+        // 难以杀死只压低单次伤害。贯穿伤害无视上限，不把能力本身删掉。
         if (target.HasPower<AlchemyStarsAltarUnyieldingPower>())
             await PowerCmd.Remove<AlchemyStarsAltarUnyieldingPower>(target);
     }

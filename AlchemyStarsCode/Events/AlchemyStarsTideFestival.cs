@@ -92,7 +92,9 @@ public sealed class AlchemyStarsTideFestival : ModEventTemplate
         {
             try
             {
-                fight = owner.RunState.Act.PullNextEncounter(RoomType.Monster).ToMutable();
+                var next = owner.RunState.Act.PullNextEncounter(RoomType.Monster);
+                // 进战接口要求规范遭遇，同步器会自己再克隆。
+                fight = next.IsMutable ? next.CanonicalInstance : next;
                 AlchemyStars.Entry.Logger.Warn("[TideFestival] 精英池为空，改为进入普通战斗。");
             }
             catch (Exception ex)

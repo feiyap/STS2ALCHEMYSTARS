@@ -202,7 +202,8 @@ public static class AlchemyStarsEventHelpers
 
     /// <summary>
     /// 从当前章节抽取一场精英。必须使用共享 <paramref name="rng"/>，
-    /// 否则联机时每个玩家的奖励随机数不同，会进入不同战斗并卡在同步。
+    /// 否则联机时每个玩家的随机数不同，会进入不同战斗并卡在同步。
+    /// 返回规范实例：事件进战会按引用比对各方遭遇，可变克隆即使 Id 相同也会被拒绝。
     /// </summary>
     public static EncounterModel? PickRandomElite(Player player, Rng rng)
     {
@@ -210,7 +211,7 @@ public static class AlchemyStarsEventHelpers
         if (elites.Count == 0)
             return null;
 
-        return elites[rng.NextInt(elites.Count)].ToMutable();
+        return elites[rng.NextInt(elites.Count)];
     }
 
     private static List<EncounterModel> CollectCanonicalElites(Player player)

@@ -1,0 +1,21 @@
+{
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.aromaPrinciple": "[sine][blue]必ず……みんなを連れて帰る……[/blue][/sine]",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.banter.alive.endTurnPing": "もうすぐ時間切れ……あっ！ ここはアストラじゃなかった。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.banter.dead.endTurnPing": "いったん下がる。まだ終わっていない。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.cardsModifierDescription": "報酬やショップに空の末裔のカードが出現するようになる。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.cardsModifierTitle": "空の末裔のカード",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.defeatMessage": "大丈夫……少し休もう……次は必ずやれる。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.description": "空谷より来た空の末裔。懸命に、そして元気に生き、仲間とともに未知の旅路へ踏み出す。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.eventDeathPrevention": "空の末裔は、ここで終わらない。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.flavor": "空谷のこだまが、前へ進めと促している。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.goldMonologue": "この金は、持ち帰って家計の足しにできる……",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.possessiveAdjective": "彼の",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.pronounObject": "彼",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.pronounPossessive": "彼の",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.pronounSubject": "彼",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.selectMessage": "では出発しよう——仲間たちと一緒に、遠くを見に行こう。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.title": "空の末裔",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.titleObject": "空の末裔",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.unlockText": "[pink]{Prerequisite}[/pink]で1回プレイして、このキャラクターをアンロック。",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.victoryMessage": "未知の道はまだ長い。だが今日、我々はこの道のりに勝った。"
+}

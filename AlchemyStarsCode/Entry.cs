@@ -68,6 +68,8 @@ public partial class Entry
         patcher.RegisterPatch<SkillSequenceDragPatch>();
         patcher.RegisterPatch<SkillSequenceDragCancelPatch>();
         patcher.RegisterPatch<RestSiteCompanionSpinePatch>();
+        patcher.RegisterPatch<HardToKillDamageCapBypassPatch>();
+        patcher.RegisterPatch<CreatureStunPhantomThievesPatch>();
         RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableMod);
 
         Logger.Info("AlchemyStars initialized.");

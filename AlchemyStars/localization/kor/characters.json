@@ -1,0 +1,21 @@
+{
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.aromaPrinciple": "[sine][blue]나는... 모두를 데리고... 돌아가야 해...[/blue][/sine]",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.banter.alive.endTurnPing": "시간이 다 되어가... 앗! 여긴 아스트라가 아니었지!",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.banter.dead.endTurnPing": "일단 한 발 물러날게. 아직 끝난 게 아니야.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.cardsModifierDescription": "이제 공허의 후예 카드가 보상과 상점에 등장합니다.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.cardsModifierTitle": "공허의 후예 카드",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.defeatMessage": "괜찮아... 잠깐 쉬자. 다음엔 꼭 해낼 수 있어.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.description": "텅 빈 골짜기에서 온 공허의 후예입니다. 씩씩하고 활기차게 살아가며, 동료들과 함께 알 수 없는 여정에 나섭니다.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.eventDeathPrevention": "공허의 후예는 결코 여기서 멈추지 않아.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.flavor": "텅 빈 골짜기의 메아리가 앞으로 나아가라 재촉합니다.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.goldMonologue": "이 돈이면 집안 살림에 보탬이 되겠어...",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.possessiveAdjective": "그의",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.pronounObject": "그",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.pronounPossessive": "그의",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.pronounSubject": "그",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.selectMessage": "그럼 출발하자. 동료들과 함께 먼 곳을 보러 가는 거야.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.title": "공허의 후예",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.titleObject": "공허의 후예",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.unlockText": "이 캐릭터를 해금하려면 [pink]{Prerequisite}[/pink]로 게임을 한 번 플레이하세요.",
+  "ALCHEMY_STARS_CHARACTER_ALCHEMY_STARS_CHARACTER.victoryMessage": "알 수 없는 길은 아직 멀지만, 오늘 우리는 이 여정을 이겨냈어."
+}
