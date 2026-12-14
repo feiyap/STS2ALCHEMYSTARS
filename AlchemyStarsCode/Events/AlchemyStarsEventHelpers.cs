@@ -101,7 +101,7 @@ public static class AlchemyStarsEventHelpers
         }
         else
         {
-            relic = RelicFactory.PullNextRelicFromFront(player).ToMutable();
+            relic = RelicFactory.PullNextRelicForRewardFromFront(player).ToMutable();
         }
 
         await RelicCmd.Obtain(relic, player);
@@ -118,7 +118,7 @@ public static class AlchemyStarsEventHelpers
         RelicModel? relic = null;
         foreach (var rarity in new[]
                  {
-                     RelicFactory.RollRarity(player),
+                     RelicFactory.RollRarityForReward(player),
                      RelicRarity.Common,
                      RelicRarity.Uncommon,
                      RelicRarity.Rare,

@@ -104,7 +104,7 @@ public sealed class AlchemyStarsStarCrest : ModRelicTemplate
 
     public override RelicRarity Rarity => RelicRarity.Event;
 
-    public override bool IsAllowed(IRunState runState) => false;
+    protected override bool IsAllowedInternal(IRunState runState) => false;
 
     public override bool ShowCounter => true;
 

@@ -4,15 +4,15 @@
   "pck_name": "AlchemyStars",
   "author": "Author",
   "description": "新增可玩角色「空裔」——来自空谷的空之末裔，与伙伴一起踏上未知的旅途。",
-  "version": "1.2.1",
+  "version": "1.3.1",
   "has_pck": true,
   "has_dll": true,
   "affects_gameplay": true,
-  "min_game_version": "0.111.0",
+  "min_game_version": "0.113.0",
   "dependencies": [
     {
       "id": "STS2-RitsuLib",
-      "version": "0.3.0"
+      "version": "0.6.11"
     },
     {
       "id": "MinionLib",

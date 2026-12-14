@@ -35,7 +35,7 @@ public sealed class AlchemyStarsPioneerPower : AlchemyStarsSwordAltarPowerBase
 
         AssertMutable();
         _lostMaxHp = lose;
-        await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner, lose, false);
+        await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner, lose, null);
     }
 
     public override Task AfterRemoved(Creature oldOwner) => Refund(oldOwner);

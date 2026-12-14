@@ -106,7 +106,7 @@ public sealed class AlchemyStarsOldSealAltar : ModCardTemplate, IAlchemyStarsOld
                 if (half <= 0)
                     continue;
 
-                await CreatureCmd.LoseMaxHp(choiceContext, enemy, half, true);
+                await CreatureCmd.LoseMaxHp(choiceContext, enemy, half, this);
             }
         }
 

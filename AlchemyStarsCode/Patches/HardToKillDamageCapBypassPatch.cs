@@ -1,4 +1,5 @@
 using AlchemyStars.Cards;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -23,7 +24,7 @@ public sealed class HardToKillDamageCapBypassPatch : IPatchMethod
         new(
             typeof(HardToKillPower),
             nameof(HardToKillPower.ModifyDamageCap),
-            [typeof(Creature), typeof(ValueProp), typeof(Creature), typeof(CardModel)]),
+            [typeof(Creature), typeof(ValueProp), typeof(Creature), typeof(CardModel), typeof(CardPlay)]),
     ];
 
     public static void Postfix(CardModel? cardSource, ref decimal __result)

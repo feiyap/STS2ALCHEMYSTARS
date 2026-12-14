@@ -44,22 +44,34 @@ public sealed class AncientCardArtStylePatch : IPatchMethod
 
     private static void ApplyAncientArt(NCard card, CardModel model)
     {
-        var portrait = card.GetNode<TextureRect>("%Portrait");
-        var ancientPortrait = card.GetNode<TextureRect>("%AncientPortrait");
-        var portraitBorder = card.GetNode<TextureRect>("%PortraitBorder");
-        var frame = card.GetNode<TextureRect>("%Frame");
-        var ancientBorder = card.GetNode<TextureRect>("%AncientBorder");
-        var ancientBorderGlass = card.GetNode<TextureRect>("%AncientBorderGlassOverlay");
-        var ancientTextBg = card.GetNode<TextureRect>("%AncientTextBg");
-        var ancientBanner = card.GetNode<Control>("%AncientBanner");
-        var banner = card.GetNode<TextureRect>("%TitleBanner");
-        var portraitCanvasGroup = card.GetNode<CanvasGroup>("%PortraitCanvasGroup");
+        // 与当前版本 NCard.Reload 的先古分支对齐。玻璃叠层节点已从卡牌场景移除，缺失时不能抛异常，否则选卡网格会整页失败。
+        var portrait = card.GetNodeOrNull<TextureRect>("%Portrait");
+        var ancientPortrait = card.GetNodeOrNull<TextureRect>("%AncientPortrait");
+        var portraitBorder = card.GetNodeOrNull<TextureRect>("%PortraitBorder");
+        var frame = card.GetNodeOrNull<TextureRect>("%Frame");
+        var ancientBorder = card.GetNodeOrNull<TextureRect>("%AncientBorder");
+        var ancientTextBg = card.GetNodeOrNull<TextureRect>("%AncientTextBg");
+        var ancientBanner = card.GetNodeOrNull<Control>("%AncientBanner");
+        var banner = card.GetNodeOrNull<TextureRect>("%TitleBanner");
+        var portraitCanvasGroup = card.GetNodeOrNull<CanvasGroup>("%PortraitCanvasGroup");
+        if (portrait == null
+            || ancientPortrait == null
+            || portraitBorder == null
+            || frame == null
+            || ancientBorder == null
+            || ancientTextBg == null
+            || ancientBanner == null
+            || banner == null
+            || portraitCanvasGroup == null)
+        {
+            Entry.Logger.Warn("先古卡图节点缺失，跳过样式套用。");
+            return;
+        }
 
         portraitBorder.Visible = false;
         portrait.Visible = false;
         frame.Visible = false;
         ancientPortrait.Visible = true;
-        ancientBorderGlass.Visible = true;
         ancientBorder.Visible = true;
         ancientTextBg.Visible = true;
         ancientBanner.Visible = true;
@@ -84,6 +96,22 @@ public sealed class AncientCardArtStylePatch : IPatchMethod
         ancientTextBg.Texture = LoadAncientTextBg(model.Type);
         ancientPortrait.Texture = portraitTexture;
         banner.Material = null;
+
+        if (card.Visibility != ModelVisibility.Visible)
+            ApplyPortraitBlurParams(ancientPortrait);
+    }
+
+    /// <summary>
+    /// 模糊着色器需要图集区域和缩放，否则采样会溢出到相邻精灵。
+    /// </summary>
+    private static void ApplyPortraitBlurParams(TextureRect portrait)
+    {
+        portrait.SetInstanceShaderParameter("uv_region", ImageHelper.GetAtlasUvRegion(portrait.Texture));
+        var scaleX = portrait.Scale.X;
+        if (scaleX == 0f)
+            return;
+
+        portrait.SetInstanceShaderParameter("radius_scale", 1f / scaleX);
     }
 
     private static Texture2D LoadAncientTextBg(CardType type)
@@ -92,7 +120,7 @@ public sealed class AncientCardArtStylePatch : IPatchMethod
             ? type
             : CardType.Skill;
         var path = ImageHelper.GetImagePath(
-            "atlases/compressed_atlas.sprites/ancient_text_bg_" + cardType.ToString().ToLowerInvariant() + ".png.tres");
+            "atlases/compressed_atlas.sprites/ancient_text_bg_" + cardType.ToString().ToLowerInvariant() + ".tres");
         return ResourceLoader.Load<Texture2D>(path, null, ResourceLoader.CacheMode.Reuse);
     }
 }

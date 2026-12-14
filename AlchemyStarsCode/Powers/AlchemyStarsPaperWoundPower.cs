@@ -39,6 +39,6 @@ public sealed class AlchemyStarsPaperWoundPower : AlchemyStarsPowerBase
             choiceContext,
             Owner,
             MaxHpLossPerStack * Amount,
-            isFromCard: cardSource != null);
+            cardSource);
     }
 }
