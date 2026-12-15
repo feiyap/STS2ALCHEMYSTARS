@@ -69,16 +69,19 @@ public sealed class AlchemyStarsDisplacementKingShadowPower : AlchemyStarsPowerB
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (!_applyOwnerBlockToRedirectedDamage)
             return amount;
 
-        _applyOwnerBlockToRedirectedDamage = false;
+        if (timing == DamagePreviewTiming.None)
+            _applyOwnerBlockToRedirectedDamage = false;
+
         if (target != Owner || amount <= 0m)
             return amount;
 
-        var blocked = Owner.DamageBlockInternal(amount, props);
+        var blocked = Owner.DamageBlockInternal(amount, props, dryRun: timing != DamagePreviewTiming.None);
         return Math.Max(amount - blocked, 0m);
     }
 }

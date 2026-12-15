@@ -27,7 +27,7 @@ public sealed class AlchemyStarsWilliam : ModAncientEventTemplate
     public const string SpeakerIconPath = $"{Entry.ResPath}/images/ancients/AlchemyStarsWilliamIcon.png";
 
     /// <summary>地图先古节点图标。描边已烘焙在贴图里。</summary>
-    public const string MapIconPath = $"{Entry.ResPath}/images/ancients/AlchemyStarsWilliamMap.png";
+    public new const string MapIconPath = $"{Entry.ResPath}/images/ancients/AlchemyStarsWilliamMap.png";
 
     /// <summary>轮廓层留空，避免引擎再用章节色盖住已烘焙的主题色描边。</summary>
     private const string EmptyOutlinePath = $"{Entry.ResPath}/images/ancients/AlchemyStarsAncientEmptyOutline.png";

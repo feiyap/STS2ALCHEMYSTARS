@@ -25,10 +25,10 @@ public sealed class AlchemyStarsBlueFireTherapyPower : AlchemyStarsPowerBase
 
     public override async Task AfterDamageReceived(
         PlayerChoiceContext choiceContext,
-        Creature? dealer,
+        Creature target,
         DamageResult result,
         ValueProp props,
-        Creature target,
+        Creature? dealer,
         CardModel? cardSource)
     {
         if (target != Owner || Amount <= 0 || result.UnblockedDamage <= 0)
