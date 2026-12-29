@@ -35,7 +35,8 @@ public sealed class AlchemyStarsForestUncommon5 : ModCardTemplate
     private const float FirstSlashGrayPauseSeconds = 0.42f;
     private const float GrayscaleTransitionSeconds = 0.34f;
     private const float PreFinisherPauseSeconds = 0.38f;
-    private const float FinisherBulletTimeHoldSeconds = 0.62f;
+    private const float FinisherBulletTimeHoldSeconds = 0.34f;
+    private const float FinisherSlowBwFadeSeconds = 1.05f;
 
     // 精心错开的全屏斜斩角度表（避开纯水平 0°，把严格水平横斩留给终结最后一刀）
     private static readonly float[] RapidSlashAngles = [-44f, 36f, -64f, 52f, -20f, 128f, -72f, 24f];
@@ -93,6 +94,7 @@ public sealed class AlchemyStarsForestUncommon5 : ModCardTemplate
         await AlchemyStarsAttackVfxFactory.PlayCardShowcaseNowAsync(this, Owner.Creature);
 
         var stage = AlchemyStarsKaresansuiVfxNode.CreateInCombatRoom();
+        var handedOffSlowFade = false;
         try
         {
             if (x <= 2)
@@ -137,6 +139,7 @@ public sealed class AlchemyStarsForestUncommon5 : ModCardTemplate
 
             // === X >= 3：完整版《绯夜氏》「枯山水」全屏居合连斩 ===
             var rapidInterval = x >= 8 ? 0.065f : x >= 5 ? 0.085f : 0.105f;
+            var executedFinisher = false;
 
             for (var i = 0; i < x; i++)
             {
@@ -207,7 +210,8 @@ public sealed class AlchemyStarsForestUncommon5 : ModCardTemplate
                 }
                 else
                 {
-                    // 4b) 最后一刀：屏幕瞬切黑白 + 横向贯屏一刀 + 砍中怪物瞬间触发明显子弹时间缓滞
+                    // 4b) 最后一刀：旧刀痕立刻淡出 + 本刀横向斩出后迅速淡出 + 瞬切黑白 + 子弹时间缓滞 + 沿横斩方向飘起满屏樱花
+                    executedFinisher = true;
                     BindKaresansuiHit(stage, angleDeg: 0f, isGrayPhase: true, isFinalHorizontal: true);
                     await LightMechanic.DealElementalAttackDamage(
                         choiceContext,
@@ -219,22 +223,30 @@ public sealed class AlchemyStarsForestUncommon5 : ModCardTemplate
                         cardPlay,
                         playAttackerAnim: false);
 
-                    // 等待子弹时间缓滞完整展现
+                    // 等待干脆利落的子弹时间落地，随即转入非阻塞黑白屏缓慢淡出 + 满屏樱吹雪余韵
                     await AlchemyStarsAttackVfxFactory.WaitRealSecondsAsync(FinisherBulletTimeHoldSeconds);
                 }
             }
 
-            // 5) 最后一刀砍完之后，全部残留刀痕与黑白/灰阶滤镜一齐消散还原
+            // 5) 收尾：若走完终结一刀，保留黑白屏缓慢优雅淡回彩色并让满屏樱花飘完；否则快速收尾
             if (stage != null)
             {
-                await AlchemyStarsAttackVfxFactory.WaitRealSecondsAsync(0.14f);
-                await stage.FadeOutAndDestroyAsync(0.28f);
+                if (executedFinisher)
+                {
+                    stage.BeginSlowMonochromeFadeOut(FinisherSlowBwFadeSeconds);
+                    handedOffSlowFade = true;
+                }
+                else
+                {
+                    await AlchemyStarsAttackVfxFactory.WaitRealSecondsAsync(0.14f);
+                    await stage.FadeOutAndDestroyAsync(0.26f);
+                }
             }
         }
         finally
         {
             AlchemyStarsAttackVfxFactory.SetHiiroKaresansuiHitHook(null);
-            if (stage != null && GodotObject.IsInstanceValid(stage))
+            if (!handedOffSlowFade && stage != null && GodotObject.IsInstanceValid(stage))
                 stage.ForceDestroyImmediate();
         }
     }
