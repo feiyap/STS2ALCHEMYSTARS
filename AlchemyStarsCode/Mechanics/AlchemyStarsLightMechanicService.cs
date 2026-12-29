@@ -1,6 +1,10 @@
+using System;
 using System.Collections.Generic;
 using AlchemyStars.Cards;
+using AlchemyStars.Characters;
+using AlchemyStars.Vfx;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -33,6 +37,7 @@ public sealed class AlchemyStarsLightMechanicService : HookedSingletonModel
         }
 
         await CardPlayAttackGroup.FinishAsync();
+        AlchemyStarsAttackVfxFactory.ResetCombatState();
 
         foreach (var player in runState.Players)
         {
@@ -49,6 +54,8 @@ public sealed class AlchemyStarsLightMechanicService : HookedSingletonModel
 
     public override Task AfterCombatEnd(CombatRoom room)
     {
+        AlchemyStarsAttackVfxFactory.ResetCombatState();
+
         foreach (var player in room.CombatState.Players)
         {
             AlchemyStarsForestState.ResetCombatTracking(player);
@@ -86,6 +93,9 @@ public sealed class AlchemyStarsLightMechanicService : HookedSingletonModel
         AlchemyStarsForestUncommon9.SyncAllThornSealDamageDisplays(player);
         return Task.CompletedTask;
     }
+
+    public override Task BeforeAttack(AttackCommand command) =>
+        AlchemyStarsAttackVfxFactory.AttachAttackVfxAsync(command);
 
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
@@ -165,8 +175,9 @@ public sealed class AlchemyStarsLightMechanicService : HookedSingletonModel
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // 先结束这一次打出的攻击分组，再处理后续效果，避免活力被下一段攻击继续吃到。
+        // 先结束这一次打出的攻击分组并重置本次出牌的 Cut-in 防重状态，再处理后续效果，避免活力被下一段攻击继续吃到。
         await CardPlayAttackGroup.FinishIfMatchAsync(cardPlay);
+        AlchemyStarsAttackVfxFactory.NotifyCardPlayFinished(cardPlay.Card);
         await AlchemyStarsRebellionBurningHelper.TryEchoAfterPlay(choiceContext, cardPlay);
     }
 

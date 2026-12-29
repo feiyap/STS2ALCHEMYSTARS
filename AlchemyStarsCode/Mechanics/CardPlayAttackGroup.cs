@@ -16,6 +16,11 @@ internal static class CardPlayAttackGroup
     private static CardPlay? _play;
     private static AttackContext? _context;
 
+    /// <summary>
+    /// 标识正在建立不结算伤害的占位攻击上下文，避免 BeforeAttack VFX 钩子被占位命令误触发。
+    /// </summary>
+    public static bool IsCreatingContext { get; private set; }
+
     public static async Task EnsureAsync(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
     {
         if (cardPlay?.Card.Owner?.Creature.CombatState == null)
@@ -27,10 +32,18 @@ internal static class CardPlayAttackGroup
         await FinishAsync();
 
         _play = cardPlay;
-        _context = await AttackCommand.CreateContextAsync(
-            cardPlay.Card.Owner.Creature.CombatState,
-            choiceContext,
-            cardPlay);
+        IsCreatingContext = true;
+        try
+        {
+            _context = await AttackCommand.CreateContextAsync(
+                cardPlay.Card.Owner.Creature.CombatState,
+                choiceContext,
+                cardPlay);
+        }
+        finally
+        {
+            IsCreatingContext = false;
+        }
     }
 
     public static async Task FinishIfMatchAsync(CardPlay cardPlay)

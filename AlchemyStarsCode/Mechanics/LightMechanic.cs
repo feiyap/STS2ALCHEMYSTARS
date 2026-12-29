@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using AlchemyStars.Powers;
 using AlchemyStars.Monsters.Powers;
+using AlchemyStars.Vfx;
 
 namespace AlchemyStars.Mechanics;
 
@@ -1662,6 +1663,9 @@ public static class LightMechanic
             }
             else
             {
+                AlchemyStarsAttackVfxFactory.SpawnOnCreature(
+                    target,
+                    AlchemyStarsAttackVfxFactory.FromElement(element));
                 await CreatureCmd.Damage(
                     choiceContext,
                     target,
@@ -1703,6 +1707,9 @@ public static class LightMechanic
             }
             else
             {
+                AlchemyStarsAttackVfxFactory.SpawnOnCreature(
+                    target,
+                    AlchemyStarsAttackVfxKind.FireAndThunder);
                 await CreatureCmd.Damage(
                     choiceContext,
                     target,
@@ -1745,6 +1752,9 @@ public static class LightMechanic
             }
             else
             {
+                AlchemyStarsAttackVfxFactory.SpawnOnCreature(
+                    target,
+                    AlchemyStarsAttackVfxFactory.FromElement(element));
                 await CreatureCmd.Damage(
                     choiceContext,
                     target,
@@ -1966,6 +1976,7 @@ public static class LightMechanic
 
         try
         {
+            AlchemyStarsAttackVfxFactory.SpawnPrismaticBurst(player, enemies);
             foreach (var enemy in enemies)
             {
                 if (enemy.IsDead)
